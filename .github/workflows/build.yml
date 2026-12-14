@@ -14,6 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Import Godot project
+        run: |
+          godot --headless --import || true
+
       - name: Build Windows EXE
         run: |
           mkdir -v -p build/windows
