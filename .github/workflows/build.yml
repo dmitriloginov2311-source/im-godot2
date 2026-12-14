@@ -14,8 +14,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Import Godot project
+      - name: Link export templates & Import project
         run: |
+          mkdir -p ~/.local/share/godot
+          ln -s /root/.local/share/godot/export_templates ~/.local/share/godot/export_templates
           godot --headless --import || true
 
       - name: Build Windows EXE
