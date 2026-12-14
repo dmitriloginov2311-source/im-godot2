@@ -1,0 +1,74 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/aircraft.tscn" id="1_plane"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_main"]
+sky_top_color = Color(0.14, 0.34, 0.65, 1)
+sky_horizon_color = Color(0.65, 0.78, 0.92, 1)
+ground_bottom_color = Color(0.04, 0.1, 0.18, 1)
+ground_horizon_color = Color(0.55, 0.7, 0.85, 1)
+sun_angle_max = 35.0
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("SkyMat_main")
+
+[sub_resource type="Environment" id="Env_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+tonemap_mode = 3
+tonemap_exposure = 1.05
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+glow_intensity = 0.45
+glow_bloom = 0.12
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0012
+volumetric_fog_albedo = Color(0.8, 0.88, 0.96, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ocean"]
+albedo_color = Color(0.03, 0.14, 0.26, 1)
+metallic = 0.15
+roughness = 0.12
+
+[sub_resource type="PlaneMesh" id="Mesh_ocean"]
+material = SubResource("Mat_ocean")
+size = Vector2(100000, 100000)
+
+[sub_resource type="BoxShape3D" id="Shape_runway"]
+size = Vector3(60, 2, 2500)
+
+[sub_resource type="StandardMaterial3D" id="Mat_runway"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="Mesh_runway"]
+material = SubResource("Mat_runway")
+size = Vector3(60, 2, 2500)
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 500, 0)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 1.6
+shadow_enabled = true
+directional_shadow_max_distance = 1200.0
+
+[node name="Ocean" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_ocean")
+
+[node name="Runway" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1000)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Runway"]
+shape = SubResource("Shape_runway")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Runway"]
+mesh = SubResource("Mesh_runway")
+
+[node name="Aircraft" parent="." instance=ExtResource("1_plane")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 180)
